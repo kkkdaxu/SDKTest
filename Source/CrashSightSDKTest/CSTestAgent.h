@@ -2,6 +2,12 @@
 
 #pragma once
 
+// #define USE_CRASHSIGHT 
+
+
+
+
+
 #ifdef USE_CRASHSIGHT
 
 #include "CoreMinimal.h"
@@ -15,8 +21,24 @@ public:
 	CSTestAgent();
 	~CSTestAgent();
 
+	//SetUserId  AddSceneData 
+	//SetAppVersion (需要在InitWithAppId接口之前调用。)
+
 
 	static void TestInitCS();
+
+
+	//上报异常
+	static void TestReportException();
+
+	static void TestPrintLog();
+
+	//CrashSight 测试接口，不同类型的Crash
+	static void TestPlatformCrash();
+	static void TestNativeCrash();
+	static void TestOOMCrash();
+	static void TestANR();
+	// 暂时未测试TestUseAfterFree()
 };
 
 

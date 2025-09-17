@@ -314,7 +314,8 @@ namespace GCloud {
             vsnprintf(log_str, 4 * 1024 - 1, format, list);
             va_end(list);
 #if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
-            CrashSightMobileAgent::PrintLog(level, log_str);
+        //     CrashSightMobileAgent::PrintLog(level, log_str);
+        CrashSightMobileAgent::PrintLog(level, "%s", log_str);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             ::CrashSight::LogSeverity logLevel = ::CrashSight::LogSeverity::LogSilent;
             switch (level) {
@@ -337,7 +338,7 @@ namespace GCloud {
                 logLevel = ::CrashSight::LogSeverity::LogVerbose;
                 break;
             }
-            CrashSightBridge::PrintLog(logLevel, "Log", log_str);
+            CrashSightBridge::PrintLog(logLevel, "Log", "%s", log_str);
 #elif defined(CRASHSIGHT_PS4) || defined(CRASHSIGHT_PS5) || defined(CRASHSIGHT_SWITCH)
             CS_PrintLog((int)level, "Log", log_str);
 #elif PLATFORM_LINUX

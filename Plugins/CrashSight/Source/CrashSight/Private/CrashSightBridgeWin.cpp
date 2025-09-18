@@ -98,11 +98,7 @@ namespace CrashSight {
     bool CrashSightBridge::is_inited_ = false;
 
     int CrashSightBridge::InitBridge() {
-#if PLATFORM_WINDOWS
         HINSTANCE crashsight_dll_ = LoadLibrary(L"CrashSight64.dll");
-#else
-        HINSTANCE crashsight_dll_ = LoadLibrary(L"CrashSightXbox.dll");
-#endif
         if (crashsight_dll_ != nullptr) {
                 init_context_ptr_ = (CS_InitContext)GetProcAddress(crashsight_dll_, "CS_InitContext");
                 report_exception_ptr_ = (CS_ReportException)GetProcAddress(crashsight_dll_, "CS_ReportException");

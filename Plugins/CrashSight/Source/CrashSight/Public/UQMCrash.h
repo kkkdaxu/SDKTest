@@ -1,6 +1,6 @@
 //
 //  UQMCrash.hpp
-//  Version: 4.3.7(1059)
+//  Version: 4.3.3(1033)
 //  Created by joyfyzhang on 2020/9/3.
 //  Copyright © 2020 joyfyzhang. All rights reserved.
 //
@@ -79,10 +79,10 @@ NS_UQM_BEGIN
 
         ~UQMCrash();
 
-        static void SetPRVCrashObserver(UQMInnerRetCallbackClass<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
-        static void SetExtraMessageCrashObserver(UQMInnerRetCallbackClass<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
-        static void SetLogPathObserver(UQMInnerRetCallbackClass<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
-        static void SetLogUploadResultObserver(UQMInnerRetCallbackClass<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
+        static void SetPRVCrashObserver(T<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
+        static void SetExtraMessageCrashObserver(T<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
+        static void SetLogPathObserver(T<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
+        static void SetLogUploadResultObserver(T<UQMInnerCrashRet>::UQMInnerRetCallback crashObserver);
 
     public:
         static void SetCrashObserver(UQMCrashObserver* crashObserver);

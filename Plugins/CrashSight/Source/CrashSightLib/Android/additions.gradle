@@ -1,20 +1,6 @@
-android{
-    sourceSets{
-        main {
-            jniLibs.srcDirs 'libs'
-            res.srcDirs 'res'
-            assets.srcDirs 'assets'
-        }
-    }
-    if(gradle.gradleVersion.startsWith("5")){ packageBuildConfig false } else { buildFeatures { buildConfig = false } }//edit by script
-    packagingOptions {
-        exclude '**/BuildConfig.class'
-    }
-}
-
 dependencies {
-	api fileTree(dir: 'libs', exclude: ['android-support-v4.jar'], include: ['*.jar'])
-	api rootProject.ext.commonDependencies["support-v4"]
+	compile fileTree(dir: 'libs', exclude: ['android-support-v4.jar'], include: ['*.jar'])
+	compile rootProject.ext.commonDependencies["support-v4"]
 }
 android{
 	sourceSets{
@@ -22,7 +8,7 @@ android{
             jniLibs.srcDirs 'libs'
         }
     }
-    if(gradle.gradleVersion.startsWith("5")){ packageBuildConfig false } else { buildFeatures { buildConfig = false } }//edit by script
+    packageBuildConfig false
 	packagingOptions {
 		exclude '**/BuildConfig.class'
 	}

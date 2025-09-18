@@ -11,9 +11,14 @@ public class CrashSightSDKTest : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { });
-		
+
 		PrivateDependencyModuleNames.AddRange(new string[] { "CrashSight" });
+		
 		PublicDefinitions.Add("USE_CRASHSIGHT=1");
+
+
+
+
 
 		// Uncomment if you are using Slate UI
 		// PrivateDependencyModuleNames.AddRange(new string[] { "Slate", "SlateCore" });

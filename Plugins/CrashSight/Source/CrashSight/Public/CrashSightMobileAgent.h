@@ -1,7 +1,7 @@
 #pragma once
 
 #ifndef GCLOUD_VERSION_CRASHSIGHT
-#define GCLOUD_VERSION_CRASHSIGHT "GCLOUD_VERSION_CRASHSIGHT_4.3.7.1059" //用于编译时传入
+#define GCLOUD_VERSION_CRASHSIGHT "GCLOUD_VERSION_CRASHSIGHT_4.3.3.1033" //用于编译时传入
 #endif
 
 #include "UQMMacros.h"
@@ -110,7 +110,7 @@ namespace GCloud {
 
             /// Sets the scene.
             /// @param sceneId Scene identifier.
-            static void SetScene(const char *sceneId, bool upload = false);
+            static void SetScene (const char *sceneId, bool upload = false);
 
             /// Adds the scene data.
             /// @param key Key
@@ -187,21 +187,9 @@ namespace GCloud {
 
             static void setIsOpengles(bool isOpengles);
 
-            static void enableDetailedPageTracing(bool enable);
-
-            static void useSavedUserId(bool enable);
-
             static bool checkFdCount(int limit, int dumpType, bool upload);
 
             static void SetOomLogPath(const char *logPath);
-
-            static void ReportJank(int type, const char* exceptionName,
-                                   const char* exceptionMsg, const char* exceptionStack,
-                                   const char* extInfoJsonStr, int reportInfoOption, const char* jankAttachmentPath = nullptr);
-
-            static void processEngineAnr(int type);
-
-            static void setEngineMainThread();
 
         private:
             static bool mIsInitialized;

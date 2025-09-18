@@ -16,7 +16,7 @@
 
 #include "CSTestAgent.h"
 #include "CrashSightAgent.h"
-#include "UQMCrash.h
+#include "UQMCrash.h"
 
 using namespace UQM;
 using namespace GCloud::CrashSight;

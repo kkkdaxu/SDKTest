@@ -48,7 +48,6 @@ extern "C"
     UQM_EXPORT void CS_ConfigCrashReporter(int log_level);
     UQM_EXPORT void CS_TestNativeCrash();
     UQM_EXPORT void CS_CloseCrashReport();
-    UQM_EXPORT void CS_SetCrashObserver(UQM::UQMCrashObserver* crashObserver);
 #endif
 }
 
@@ -92,7 +91,7 @@ namespace GCloud {
             char* language = FStringToCharPtr(fLanguage);
             char* locale = FStringToCharPtr(fLocale);
 
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::setEngineInfo(version, buildConfig, language, locale);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetEngineInfo(version, buildConfig, language, locale);
@@ -138,7 +137,7 @@ namespace GCloud {
 
         void CrashSightAgent::ReportException(int type, const char* name, const char* reason, const char* stack_trace,
                                               const char* extras, bool quit, int dump_native_type, bool is_async, const char *error_attach_path) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID  || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ReportException(type, name, reason, stack_trace, extras, quit, dump_native_type, error_attach_path);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::ReportException(type, name, reason, stack_trace, extras, is_async, error_attach_path);
@@ -175,7 +174,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::AddSceneData(const char* key, const char* value) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::AddSceneData(key, value);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetUserValue(key, value);
@@ -276,7 +275,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetLogPath(const char* log_path) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetLogPath(log_path);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetCustomLogDir(log_path);
@@ -296,7 +295,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetUserId(const char* user_id) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetUserId(user_id);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetUserId(user_id);
@@ -313,9 +312,8 @@ namespace GCloud {
             va_start(list, format);
             vsnprintf(log_str, 4 * 1024 - 1, format, list);
             va_end(list);
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
-        //     CrashSightMobileAgent::PrintLog(level, log_str);
-        CrashSightMobileAgent::PrintLog(level, "%s", log_str);
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
+            CrashSightMobileAgent::PrintLog(level, log_str);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             ::CrashSight::LogSeverity logLevel = ::CrashSight::LogSeverity::LogSilent;
             switch (level) {
@@ -338,7 +336,7 @@ namespace GCloud {
                 logLevel = ::CrashSight::LogSeverity::LogVerbose;
                 break;
             }
-            CrashSightBridge::PrintLog(logLevel, "Log", "%s", log_str);
+            CrashSightBridge::PrintLog(logLevel, "Log", log_str);
 #elif defined(CRASHSIGHT_PS4) || defined(CRASHSIGHT_PS5) || defined(CRASHSIGHT_SWITCH)
             CS_PrintLog((int)level, "Log", log_str);
 #elif PLATFORM_LINUX
@@ -359,7 +357,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::ConfigDebugMode(bool enable) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ConfigDebugMode(enable);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::ConfigDebugMode(enable);
@@ -383,7 +381,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::ConfigCrashServerUrl(const char* crash_server_url) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ConfigCrashServerUrl(crash_server_url);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::ConfigCrashServerUrl(crash_server_url);
@@ -395,13 +393,13 @@ namespace GCloud {
         }
 
         void CrashSightAgent::ConfigDefault(const char* channel, const char* version, const char* user, long delay) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::ConfigDefault(channel, version, user, delay);
 #endif
         }
 
         void CrashSightAgent::SetAppVersion(const char* app_version) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID|| defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetAppVersion(app_version);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetAppVersion(app_version);
@@ -411,19 +409,19 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetGameType(int game_type) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetGameType(game_type);
 #endif
         }
 
         void CrashSightAgent::ConfigCallbackType(int32_t callback_type) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::ConfigCallbackType(callback_type);
 #endif
         }
 
         void CrashSightAgent::ConfigCrashReporter(int log_level) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ConfigCrashReporter(log_level);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::ConfigCrashReporter(log_level);
@@ -435,7 +433,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetDeviceId(const char* device_id) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetDeviceId(device_id);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetDeviceId(device_id);
@@ -447,25 +445,25 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetCustomizedDeviceID(const char* device_id) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetCustomizedDeviceID(device_id);
 #endif
         }
 
         void CrashSightAgent::GetSDKDefinedDeviceID(void* data, int len) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::GetSDKDefinedDeviceID(data, len);
 #endif
         }
 
         void CrashSightAgent::SetCustomizedMatchID(const char* match_id) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetCustomizedMatchID(match_id);
 #endif
         }
 
         void CrashSightAgent::GetSDKSessionID(void* data, int len) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::GetSDKSessionID(data, len);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::GetSDKSessionID(data, len);
@@ -473,7 +471,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetDeviceModel(const char* device_model) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetDeviceModel(device_model);
 #endif
         }
@@ -482,7 +480,7 @@ namespace GCloud {
 #if PLATFORM_ANDROID
             CrashSightMobileAgent::setIsOpengles(!FAndroidMisc::ShouldUseVulkan());
 #endif
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::InitWithAppId(app_id);
 #elif defined(CRASHSIGHT_OHOS)
             auto jsFunc = aki::JSBind::GetJSFunction("CrashSightClass.initContext");
@@ -519,49 +517,48 @@ namespace GCloud {
         }
 
         void CrashSightAgent::ReportExceptionJson(int type, const char* exception_name, const char* exception_msg, const char* exception_stack, const char* params_json, int dump_native_type, const char* errorAttachmentPath) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ReportExceptionJson(type, exception_name, exception_msg, exception_stack, params_json, dump_native_type, errorAttachmentPath);
 #endif
         }
 
         void CrashSightAgent::ReportLogInfo(const char* msg_type, const char* msg) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::ReportLogInfo(msg_type, msg);
 #endif
         }
 
-        void CrashSightAgent::SetScene(const char *sceneId, bool upload) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
-            CrashSightMobileAgent::SetScene(sceneId, upload);
+        void CrashSightAgent::SetScene(const char *scene_id, bool upload) {
+#if PLATFORM_IOS || PLATFORM_ANDROID
+            CrashSightMobileAgent::SetScene(scene_id, upload);
 #endif
         }
 
-        void CrashSightAgent::SetScene(int sceneId, bool upload) {
-            int value_str_len = snprintf(NULL, 0, "%d", sceneId) + 1;
+        void CrashSightAgent::SetScene(int scene_id) {
+            int value_str_len = snprintf(NULL, 0, "%d", scene_id) + 1;
             char* value_str = (char*)malloc(value_str_len);
             if (value_str == NULL) {
                 return;
             }
-            snprintf(value_str, value_str_len, "%d", sceneId);
-            SetScene(value_str, upload);
+            snprintf(value_str, value_str_len, "%d", scene_id);
+            SetScene(value_str, false);
             free(value_str);
-
         }
 
         void CrashSightAgent::SetCatchMultiSignal(bool enable) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetCatchMultiSignal(enable);
 #endif
         }
 
         void CrashSightAgent::SetUnwindExtraStack(bool enable) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC || defined(CRASHSIGHT_OHOS)
+#if PLATFORM_IOS || PLATFORM_ANDROID || defined(CRASHSIGHT_OHOS)
             CrashSightMobileAgent::SetUnwindExtraStack(enable);
 #endif
         }
 
         long CrashSightAgent::GetCrashThreadId() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             return CrashSightMobileAgent::GetCrashThreadId();
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             return CrashSightBridge::GetCrashThreadID();
@@ -571,7 +568,7 @@ namespace GCloud {
         }
 
         bool CrashSightAgent::IsLastSessionCrash() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             return CrashSightMobileAgent::IsLastSessionCrash();
 #else
             return false;
@@ -579,37 +576,37 @@ namespace GCloud {
         }
 
         void CrashSightAgent::GetLastSessionUserId(void* data, int len) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::GetLastSessionUserId(data, len);
 #endif
         }
 
         void CrashSightAgent::SetUploadThreadNum(int num) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetUploadThreadNum(num);
 #endif
         }
 
         void CrashSightAgent::TestOomCrash() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::TestOomCrash();
 #endif
         }
 
         void CrashSightAgent::TestJavaCrash() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::TestJavaCrash();
 #endif
         }
 
         void CrashSightAgent::TestOcCrash() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::TestOcCrash();
 #endif
         }
 
         void CrashSightAgent::TestNativeCrash() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::TestNativeCrash();
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::TestNativeCrash();
@@ -621,19 +618,19 @@ namespace GCloud {
         }
 
         void CrashSightAgent::TestANR() {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::TestANR();
 #endif
         }
 
         void CrashSightAgent::GetCrashUuid(void* data, int len) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::GetCrashUuid(data, len);
 #endif
         }
 
         void CrashSightAgent::SetLogcatBufferSize(int size) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::SetLogcatBufferSize(size);
 #endif
         }
@@ -651,7 +648,7 @@ namespace GCloud {
         }
 
         int CrashSightAgent::GetExceptionType(const char *name) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             return  CrashSightMobileAgent::getExceptionType(name);
 #else
             return 0;
@@ -671,7 +668,7 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetEnvironmentName(const char *serverEnv) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::setServerEnv(serverEnv);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetEnvironmentName(serverEnv);
@@ -699,12 +696,10 @@ namespace GCloud {
         }
 
         void CrashSightAgent::SetCrashObserver(UQM::UQMCrashObserver* crashObserver) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
+#if PLATFORM_IOS || PLATFORM_ANDROID
             UQM::UQMCrash::SetCrashObserver(crashObserver);
 #elif PLATFORM_WINDOWS || defined(CRASHSIGHT_XSX)
             CrashSightBridge::SetCrashObserver(crashObserver);
-#elif PLATFORM_LINUX
-            CS_SetCrashObserver(crashObserver);
 #endif
         }
 
@@ -766,12 +761,6 @@ namespace GCloud {
 #endif
         }
 
-        void CrashSightAgent::enableDetailedPageTracing(bool enable) {
-#if PLATFORM_IOS || PLATFORM_ANDROID || PLATFORM_MAC
-            CrashSightMobileAgent::enableDetailedPageTracing(enable);
-#endif
-        }
-
         bool CrashSightAgent::checkFdCount(int limit, int dumpType, bool upload) {
 #if PLATFORM_IOS || PLATFORM_ANDROID
             return CrashSightMobileAgent::checkFdCount(limit, dumpType, upload);
@@ -788,8 +777,6 @@ namespace GCloud {
         void CrashSightAgent::CloseCrashReport() {
 #if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::CloseCrashReport();
-#elif PLATFORM_LINUX
-            CS_CloseCrashReport();
 #endif
         }
 
@@ -802,15 +789,6 @@ namespace GCloud {
         void CrashSightAgent::RestartCrashReport() {
 #if PLATFORM_IOS || PLATFORM_ANDROID
             CrashSightMobileAgent::RestartCrashReport();
-#endif
-        }
-
-        void CrashSightAgent::ReportJank(int type, const char* exceptionName,
-                                         const char* exceptionMsg, const char* exceptionStack,
-                                         const char* extInfoJsonStr, int reportInfoOption,
-                                         const char* jankAttachmentPath) {
-#if PLATFORM_IOS || PLATFORM_ANDROID
-            CrashSightMobileAgent::ReportJank(type, exceptionName, exceptionMsg, exceptionStack, extInfoJsonStr, reportInfoOption, jankAttachmentPath);
 #endif
         }
     }  // namespace CrashSight

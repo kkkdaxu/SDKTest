@@ -131,7 +131,7 @@ UQM_AutoParser("com.uqm.crashsight.core.api.crash.UQMCrashRet",
 };
 
 template<typename RetType>
-class UQMInnerRetCallbackClass
+class T
 {
 public:
     typedef void (*UQMInnerRetCallback)(const RetType &ret, const char *seqID);
@@ -154,7 +154,7 @@ template<typename RetType>
 class UQMInnerObserverHolder
 {
 private :
-    static std::map<int, typename UQMInnerRetCallbackClass<RetType>::UQMInnerRetCallback> mObserverHolder;
+    static std::map<int, typename T<RetType>::UQMInnerRetCallback> mObserverHolder;
     static std::map<std::string, UQMCallBackParams<RetType> > mTaskParamsHolder;
     static void cacheTask(std::string mSeqID, UQMCallBackParams<RetType> taskParams)
     {
@@ -180,7 +180,7 @@ private :
         // UQM_LOG_DEBUG("mTaskParamsHolder size: %lu, after commitCacheTask", (unsigned long)mTaskParamsHolder.size());
     }
 public:
-    static void CacheObserver(const unsigned int mObserverID, typename UQMInnerRetCallbackClass<RetType>::UQMInnerRetCallback observer)
+    static void CacheObserver(const unsigned int mObserverID, typename T<RetType>::UQMInnerRetCallback observer)
     {
         if (mObserverHolder.find(mObserverID) != mObserverHolder.end())
         {
@@ -254,7 +254,7 @@ public:
 };
 
 
-template<class RetType> std::map<int, typename UQMInnerRetCallbackClass<RetType>::UQMInnerRetCallback> UQMInnerObserverHolder<RetType>::mObserverHolder;
+template<class RetType> std::map<int, typename T<RetType>::UQMInnerRetCallback> UQMInnerObserverHolder<RetType>::mObserverHolder;
 template<class RetType> std::map<std::string, UQMCallBackParams<RetType> > UQMInnerObserverHolder<RetType>::mTaskParamsHolder;
 
 #ifdef ANDROID

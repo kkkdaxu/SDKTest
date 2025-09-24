@@ -30,8 +30,12 @@ public:
 
 	//上报异常
 	static void TestReportException();
+	static void TestReportException2(); //测试积压情况下上报异常 （需要断网等条件）
+
 
 	static void TestPrintLog();
+
+	static void TestSetEnvironment();
 
 	//CrashSight 测试接口，不同类型的Crash
 	static void TestPlatformCrash();

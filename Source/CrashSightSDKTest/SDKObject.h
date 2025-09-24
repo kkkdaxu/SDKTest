@@ -22,9 +22,13 @@ class CRASHSIGHTSDKTEST_API USDKObject : public UObject
 	void CSTestReportException();
 
 	UFUNCTION(BlueprintCallable, Category = "CrashSight Functions")
+	void CSTestReportException2();
+
+	UFUNCTION(BlueprintCallable, Category = "CrashSight Functions")
 	void CSTestPrintLog();
 
-
+	UFUNCTION(BlueprintCallable, Category = "CrashSight Functions")
+	void CSTestSetEnvironment();
 
 	//CrashSight 测试接口，不同类型的Crash
 	UFUNCTION(BlueprintCallable, Category = "CrashSight Functions")

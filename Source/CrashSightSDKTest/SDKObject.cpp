@@ -31,10 +31,24 @@ void USDKObject::CSTestReportException()
 
 }
 
+void USDKObject::CSTestReportException2()
+{
+#ifdef USE_CRASHSIGHT
+    CSTestAgent::TestReportException2();
+#endif
+}
+
 void USDKObject::CSTestPrintLog()
 {
-    #ifdef USE_CRASHSIGHT
+#ifdef USE_CRASHSIGHT
     CSTestAgent::TestPrintLog();
+#endif
+}
+
+void USDKObject::CSTestSetEnvironment()
+{
+#ifdef USE_CRASHSIGHT
+    CSTestAgent::TestSetEnvironment();
 #endif
 }
 
